@@ -5074,8 +5074,8 @@ test('WAHAv202502.description.properties', () => {
 			"type": "number"
 		},
 		{
-			"default": true,
-			"description": "From me filter (by default shows all messages)",
+			"default": "all",
+			"description": "Choose whose messages to return",
 			"displayName": "Filter From Me",
 			"displayOptions": {
 				"show": {
@@ -5088,15 +5088,20 @@ test('WAHAv202502.description.properties', () => {
 				}
 			},
 			"name": "filter-fromMe",
+			"options": [
+				{ "name": "All Messages", "value": "all" },
+				{ "name": "Sent by Me", "value": true },
+				{ "name": "Received by Me", "value": false }
+			],
 			"routing": {
 				"send": {
 					"property": "filter.fromMe",
 					"propertyInDotNotation": false,
 					"type": "query",
-					"value": "={{ $value }}"
+					"value": "={{ $value === 'all' ? undefined : $value }}"
 				}
 			},
-			"type": "boolean"
+			"type": "options"
 		},
 		{
 			"default": "={{ $json.payload.from }}",
