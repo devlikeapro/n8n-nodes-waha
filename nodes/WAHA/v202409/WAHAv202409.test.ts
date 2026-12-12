@@ -107,6 +107,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Request authentication code.",
 					"name": "Request Code",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/auth/request-code"
@@ -119,6 +120,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send OTP authentication code.",
 					"name": "Authorize Code",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/auth/authorize-code"
@@ -143,6 +145,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Enter captcha code.",
 					"name": "Save Captcha",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/auth/captcha"
@@ -183,6 +186,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Create session a new session (and start it at the same time if required).",
 					"name": "Create",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sessions"
@@ -207,6 +211,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Update a session",
 					"name": "Update",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}"
@@ -219,6 +224,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Delete the session with the given name. Stop and logout as well. Idempotent operation.",
 					"name": "Delete",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}"
@@ -243,6 +249,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Start the session with the given name. The session must exist. Identity operation.",
 					"name": "Start",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}/start"
@@ -255,6 +262,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Stop the session with the given name. Idempotent operation.",
 					"name": "Stop",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}/stop"
@@ -267,6 +275,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Logout the session, restart a session if it was not STOPPED",
 					"name": "Logout",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}/logout"
@@ -279,6 +288,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Restart the session with the given name.",
 					"name": "Restart",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sessions/{{$parameter[\"session\"]}}/restart"
@@ -307,6 +317,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send a text message",
 					"name": "Send Text",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendText"
@@ -319,6 +330,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Either from an URL or base64 data - look at the request schemas for details.",
 					"name": "Send Image",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendImage"
@@ -331,6 +343,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Either from an URL or base64 data - look at the request schemas for details.",
 					"name": "Send File",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendFile"
@@ -343,6 +356,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Either from an URL or base64 data - look at the request schemas for details.",
 					"name": "Send Voice",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendVoice"
@@ -355,6 +369,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Either from an URL or base64 data - look at the request schemas for details.",
 					"name": "Send Video",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendVideo"
@@ -367,6 +382,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Send Seen",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendSeen"
@@ -379,6 +395,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Start Typing",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/startTyping"
@@ -391,6 +408,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Stop Typing",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/stopTyping"
@@ -403,6 +421,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "React to a message with an emoji",
 					"name": "Set Reaction",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/reaction"
@@ -415,6 +434,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Star or unstar a message",
 					"name": "Set Star",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/star"
@@ -427,6 +447,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "You can use it as buttons or list replacement",
 					"name": "Send Poll",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendPoll"
@@ -439,6 +460,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Send Location",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendLocation"
@@ -451,6 +473,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Send Link Preview",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendLinkPreview"
@@ -475,6 +498,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "",
 					"name": "Send Contact Vcard",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/sendContactVcard"
@@ -515,6 +539,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Deletes the chat",
 					"name": "Delete Chat",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}"
@@ -539,6 +564,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Clears all messages from the chat",
 					"name": "Clear Messages",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}/messages"
@@ -551,6 +577,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Deletes a message from the chat",
 					"name": "Delete Message",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}/messages/{{$parameter[\"messageId\"]}}"
@@ -563,6 +590,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Edits a message in the chat",
 					"name": "Edit Message",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}/messages/{{$parameter[\"messageId\"]}}"
@@ -575,6 +603,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Archive the chat",
 					"name": "Archive Chat",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}/archive"
@@ -587,6 +616,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Unarchive the chat",
 					"name": "Unarchive Chat",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/chats/{{$parameter[\"chatId\"]}}/unarchive"
@@ -627,6 +657,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Create a new channel.",
 					"name": "Create",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels"
@@ -639,6 +670,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Delete the channel.",
 					"name": "Delete",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels/{{$parameter[\"id\"]}}"
@@ -663,6 +695,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Follow the channel.",
 					"name": "Follow",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels/follow"
@@ -675,6 +708,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Unfollow the channel.",
 					"name": "Unfollow",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels/unfollow"
@@ -687,6 +721,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Mute the channel.",
 					"name": "Mute",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels/mute"
@@ -699,6 +734,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Unmute the channel.",
 					"name": "Unmute",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/channels/unmute"
@@ -727,6 +763,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send text status",
 					"name": "Send Text Status",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/status/text"
@@ -739,6 +776,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send image status",
 					"name": "Send Image Status",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/status/image"
@@ -751,6 +789,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send voice status",
 					"name": "Send Voice Status",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/status/voice"
@@ -763,6 +802,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Send video status",
 					"name": "Send Video Status",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/status/video"
@@ -775,6 +815,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "DELETE sent status",
 					"name": "Delete Status",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/status/delete"
@@ -827,6 +868,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Save labels for the chat",
 					"name": "Put Chat Labels",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/labels/chats/{{$parameter[\"chatId\"]}}"
@@ -927,6 +969,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Block contact",
 					"name": "Block",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/contacts/block"
@@ -939,6 +982,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Unblock contact",
 					"name": "Unblock",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/contacts/unblock"
@@ -967,6 +1011,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Create a new group.",
 					"name": "Create Group",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups"
@@ -1003,6 +1048,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Delete the group.",
 					"name": "Delete Group",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "DELETE",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}"
@@ -1015,6 +1061,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "You can allow only admins to edit group info (title, description, photo).",
 					"name": "Set Info Admin Only",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/settings/security/info-admin-only"
@@ -1039,6 +1086,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Updates the group settings to only allow admins to send messages.",
 					"name": "Set Messages Admin Only",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/settings/security/messages-admin-only"
@@ -1063,6 +1111,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Leave the group.",
 					"name": "Leave Group",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/leave"
@@ -1075,6 +1124,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Returns \"true\" if the subject was properly updated. This can return \"false\" if the user does not have the necessary permissions.",
 					"name": "Set Description",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/description"
@@ -1087,6 +1137,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Returns \"true\" if the subject was properly updated. This can return \"false\" if the user does not have the necessary permissions.",
 					"name": "Set Subject",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "PUT",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/subject"
@@ -1111,6 +1162,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Invalidates the current group invite code and generates a new one.",
 					"name": "Revoke Invite Code",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/invite-code/revoke"
@@ -1135,6 +1187,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Add participants",
 					"name": "Add Participants",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/participants/add"
@@ -1147,6 +1200,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Remove participants",
 					"name": "Remove Participants",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/participants/remove"
@@ -1159,6 +1213,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Promote participants to admin users.",
 					"name": "Promote To Admin",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/admin/promote"
@@ -1171,6 +1226,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Demotes participants to regular users.",
 					"name": "Demote To Admin",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/groups/{{$parameter[\"id\"]}}/admin/demote"
@@ -1199,6 +1255,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Set session presence",
 					"name": "Set Presence",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/presence"
@@ -1235,6 +1292,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "Subscribe to presence events for the chat.",
 					"name": "Subscribe",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/{{$parameter[\"session\"]}}/presence/{{$parameter[\"chatId\"]}}/subscribe"
@@ -1351,6 +1409,7 @@ test('WAHAv202409.description.properties', () => {
 					"description": "If you're using docker, after calling this endpoint Docker will start a new container, so you can use this endpoint to restart the server",
 					"name": "Stop",
 					"routing": {
+						"output": { "postReceive": [expect.any(Function)] },
 						"request": {
 							"method": "POST",
 							"url": "=/api/server/stop"
