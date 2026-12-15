@@ -10,6 +10,23 @@ import {
 import {WAHAOperationParser} from "../openapi/WAHAOperationParser";
 import {WAHAResourceParser} from "../openapi/WAHAResourceParser";
 
+function messageTimestamp(bound: 'lte' | 'gte'): Override {
+	return {
+		find: { name: `filter-timestamp-${bound}`, type: 'number' },
+		replace: {
+			hint: 'Leave at 0 to omit this timestamp filter',
+			routing: {
+				send: {
+					property: `filter.timestamp.${bound}`,
+					propertyInDotNotation: false,
+					type: 'query',
+					value: '={{ $value === 0 ? undefined : $value }}',
+				},
+			},
+		},
+	};
+}
+
 const customDefaults: Override[] = [
 	{
 		find: {
@@ -49,6 +66,8 @@ const customDefaults: Override[] = [
 			default: '',
 		},
 	},
+	messageTimestamp('lte'),
+	messageTimestamp('gte'),
 ];
 
 const config: N8NPropertiesBuilderConfig = {

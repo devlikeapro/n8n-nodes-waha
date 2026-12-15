@@ -1,4 +1,15 @@
+import { Expression } from 'n8n-workflow';
 import { WAHAv202502 } from './WAHAv202502';
+
+test.each(['lte', 'gte'])('Get Chat Messages omits the default %s timestamp but sends an explicit bound', (bound) => {
+	const { properties } = new WAHAv202502().description;
+	const field = properties.find((p) => p.name === `filter-timestamp-${bound}`)!;
+	const send = field.routing!.send!;
+	expect(send.property).toBe(`filter.timestamp.${bound}`);
+	const expression = (send.value as string).slice(1);
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: field.default as number })).toBeUndefined();
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: 1735689600 })).toBe(1735689600);
+});
 
 test('WAHAv202502.description.properties', () => {
 	const node = new WAHAv202502();
@@ -5037,13 +5048,14 @@ test('WAHAv202502.description.properties', () => {
 					]
 				}
 			},
+			"hint": "Leave at 0 to omit this timestamp filter",
 			"name": "filter-timestamp-lte",
 			"routing": {
 				"send": {
 					"property": "filter.timestamp.lte",
 					"propertyInDotNotation": false,
 					"type": "query",
-					"value": "={{ $value }}"
+					"value": "={{ $value === 0 ? undefined : $value }}"
 				}
 			},
 			"type": "number"
@@ -5062,13 +5074,14 @@ test('WAHAv202502.description.properties', () => {
 					]
 				}
 			},
+			"hint": "Leave at 0 to omit this timestamp filter",
 			"name": "filter-timestamp-gte",
 			"routing": {
 				"send": {
 					"property": "filter.timestamp.gte",
 					"propertyInDotNotation": false,
 					"type": "query",
-					"value": "={{ $value }}"
+					"value": "={{ $value === 0 ? undefined : $value }}"
 				}
 			},
 			"type": "number"
