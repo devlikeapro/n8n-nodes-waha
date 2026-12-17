@@ -1,4 +1,16 @@
+import { Expression } from 'n8n-workflow';
 import { WAHAv202502 } from './WAHAv202502';
+
+test('Get Chat Messages omits filter.fromMe for all and sends explicit choices', () => {
+	const { properties } = new WAHAv202502().description;
+	const field = properties.find((p) => p.name === 'filter-fromMe')!;
+	const send = field.routing!.send!;
+	expect(send.property).toBe('filter.fromMe');
+	const expression = (send.value as string).slice(1);
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: 'all' })).toBeUndefined();
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: true })).toBe(true);
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: false })).toBe(false);
+});
 
 test('WAHAv202502.description.properties', () => {
 	const node = new WAHAv202502();
