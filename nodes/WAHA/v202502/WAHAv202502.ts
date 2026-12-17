@@ -12,6 +12,27 @@ import {WAHAResourceParser} from "../openapi/WAHAResourceParser";
 
 const customDefaults: Override[] = [
 	{
+		find: { name: 'filter-fromMe', type: 'boolean' },
+		replace: {
+			type: 'options',
+			description: 'Choose whose messages to return',
+			default: 'all',
+			options: [
+				{ name: 'All Messages', value: 'all' },
+				{ name: 'Sent by Me', value: true },
+				{ name: 'Received by Me', value: false },
+			],
+			routing: {
+				send: {
+					type: 'query',
+					property: 'filter.fromMe',
+					propertyInDotNotation: false,
+					value: "={{ $value === 'all' ? undefined : $value }}",
+				},
+			},
+		},
+	},
+	{
 		find: {
 			name: 'session',
 			required: true,

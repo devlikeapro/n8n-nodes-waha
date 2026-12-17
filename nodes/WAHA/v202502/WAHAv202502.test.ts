@@ -1,4 +1,16 @@
+import { Expression } from 'n8n-workflow';
 import { WAHAv202502 } from './WAHAv202502';
+
+test('Get Chat Messages omits filter.fromMe for all and sends explicit choices', () => {
+	const { properties } = new WAHAv202502().description;
+	const field = properties.find((p) => p.name === 'filter-fromMe')!;
+	const send = field.routing!.send!;
+	expect(send.property).toBe('filter.fromMe');
+	const expression = (send.value as string).slice(1);
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: 'all' })).toBeUndefined();
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: true })).toBe(true);
+	expect(Expression.resolveWithoutWorkflow(expression, { $value: false })).toBe(false);
+});
 
 test('WAHAv202502.description.properties', () => {
 	const node = new WAHAv202502();
@@ -5074,8 +5086,8 @@ test('WAHAv202502.description.properties', () => {
 			"type": "number"
 		},
 		{
-			"default": true,
-			"description": "From me filter (by default shows all messages)",
+			"default": "all",
+			"description": "Choose whose messages to return",
 			"displayName": "Filter From Me",
 			"displayOptions": {
 				"show": {
@@ -5088,15 +5100,20 @@ test('WAHAv202502.description.properties', () => {
 				}
 			},
 			"name": "filter-fromMe",
+			"options": [
+				{ "name": "All Messages", "value": "all" },
+				{ "name": "Sent by Me", "value": true },
+				{ "name": "Received by Me", "value": false }
+			],
 			"routing": {
 				"send": {
 					"property": "filter.fromMe",
 					"propertyInDotNotation": false,
 					"type": "query",
-					"value": "={{ $value }}"
+					"value": "={{ $value === 'all' ? undefined : $value }}"
 				}
 			},
-			"type": "boolean"
+			"type": "options"
 		},
 		{
 			"default": "={{ $json.payload.from }}",
